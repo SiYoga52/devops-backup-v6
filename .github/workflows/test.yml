@@ -1,0 +1,12 @@
+name: SQLite recovery
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash test.sh
+      - run: docker build -t sqlite-v6:local .
+      - run: docker run --rm --network none -e DEMO_DIR=/tmp -e ACTION=demo sqlite-v6:local

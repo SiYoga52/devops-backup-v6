@@ -1,0 +1,23 @@
+digraph backup {
+graph [bgcolor="white",pad=.3,nodesep=.4,ranksep=.42,dpi=130]
+node [fontname="DejaVu Sans",fontsize=12,style="rounded,filled",shape=box,color="#a4bdce",fillcolor="#eff6fb",fontcolor="#153550",margin="0.22,0.14"]
+edge [color="#43647e",arrowsize=.7,fontname="DejaVu Sans",fontsize=10]
+git [label="GitHub  •  main\nJenkinsfile и код проекта"]
+cli [label="Jenkins  •  Ubuntu\nCheckout → Validate → Prepare storage → Build → Run",fillcolor="#133955",fontcolor="white"]
+ans [label="Ansible  •  localhost\nКаталоги на хосте, права 0700"]
+git -> cli
+cli -> ans
+ans -> store [style=dashed,label="  подготовка"]
+db [label="Docker   •   Python + SQLite\nБлокировка и доступ к data/app.sqlite"]
+snap [label="Создание снимка\nSQLite Backup API"]
+store [label="backups/ на хосте Ubuntu\nБаза + manifest.json • время UTC\nХранение последних N версий",fillcolor="#d6f4ea"]
+verify [label="Выбор версии и проверка\nSHA-256 • integrity_check • число строк"]
+fail [label="Ошибка до записи\nРабочая база сохранена",fillcolor="#ffebe4"]
+ok [label="Восстановление и повторное чтение\nСверка строк и их SHA-256",fillcolor="#d6f4ea"]
+cli -> db
+db -> snap [label="  backup"]
+snap -> store [label="  после проверки"]
+store -> verify [label="  restore"]
+verify -> fail [label="  несовпадение"]
+verify -> ok [label="  совпадение"]
+}

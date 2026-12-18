@@ -1,0 +1,6 @@
+/data/
+/backups/
+/demo-runs/
+__pycache__/
+*.bundle
+/.test.*/

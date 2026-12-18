@@ -1,0 +1,17 @@
+---
+- name: Prepare persistent storage on the local Ubuntu node
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    storage: "{{ lookup('env', 'HOME') }}/.devops-backup-v6"
+  tasks:
+    - name: Create private directories owned by the Jenkins agent
+      ansible.builtin.file:
+        path: "{{ storage }}/{{ item }}"
+        state: directory
+        mode: '0700'
+      loop:
+        - .
+        - data
+        - backups
